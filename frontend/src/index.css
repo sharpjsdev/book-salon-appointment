@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #faf6f0;
+    color: #1c1412;
+    @apply font-sans antialiased;
+  }
+
+  ::selection {
+    background-color: #f5ccd4;
+    color: #1c1412;
+  }
+}
+
+@keyframes salonWave {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.salon-wave-bar {
+  animation: salonWave 1.1s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8cbba;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #bea992;
+}
