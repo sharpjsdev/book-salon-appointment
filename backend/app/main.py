@@ -40,8 +40,14 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
+    env_frontend_origins = [
+        o.strip().rstrip("/")
+        for o in settings.FRONTEND_URL.split(",")
+        if o.strip()
+    ]
     cors_origins = list(dict.fromkeys([
-        settings.FRONTEND_URL,
+        *env_frontend_origins,
+        settings.BACKEND_URL.rstrip("/"),
         "http://localhost:5173",
         "http://127.0.0.1:5173",
     ]))
@@ -49,6 +55,7 @@ def create_app() -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=cors_origins,
+        #allow_origin_regex=r"^https://[a-zA-Z0-9-]+\.ngrok(-free)?\.(app|io|dev)$",
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
